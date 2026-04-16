@@ -8,6 +8,7 @@
         public int Hunger { get; set; }
         public int Happiness { get; set; }
         public int PetModelId { get; set; } 
+        public DateTime LastUpdated { get; set; }
         public PetModel BasePetModel { get; set; }
 
     }
