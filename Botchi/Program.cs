@@ -1,5 +1,6 @@
 using Botchi.Data;
 using Botchi.Models;
+using Botchi.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -22,6 +23,7 @@ builder.Services.AddIdentityCore<UserModel>()
 var connectionstring = builder.Configuration.GetConnectionString("DefaultConnection");
 
 builder.Services.AddDbContext<ApplicationDbContext>(o => o.UseSqlServer(connectionstring)); 
+builder.Services.AddHostedService<PetStateService>();   
 
 var app = builder.Build();
 

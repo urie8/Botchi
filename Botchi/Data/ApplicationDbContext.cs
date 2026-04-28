@@ -9,7 +9,7 @@ namespace Botchi.Data
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
             :base(options)
         {
-        }
+        } 
 
         public DbSet<PetModel> Pets { get; set; }
         public DbSet<UserPetModel> UserPets { get; set; }

@@ -1,18 +1,45 @@
 ﻿
+using Botchi.Data;
+
 namespace Botchi.Services
 {
-    public class PetStateService : IHostedService
+    public class PetStateService : BackgroundService
     {
-        public Task StartAsync(CancellationToken cancellationToken)
+        private Timer? _timer;
+        private readonly IServiceProvider _services;
+        private readonly ILogger<PetStateService> _logger;
+
+        public PetStateService(IServiceProvider services, ILogger<PetStateService> logger)
         {
-            // Run through user pet records in database and check if they need update
-            // Calculate the new stats and update database 
-            throw new NotImplementedException();
+            _services = services;
+            _logger = logger;
         }
 
-        public Task StopAsync(CancellationToken cancellationToken)
+        private void UpdatePetState(object? state)
         {
-            throw new NotImplementedException();
+            using var scope = _services.CreateScope();
+            var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>(); 
+
+            var petsToUpdate = context.UserPets
+                .Where(p => p.LastUpdated < DateTime.UtcNow.AddSeconds(-10))
+                .ToList();
+
+            foreach (var pet in petsToUpdate)
+            {
+                pet.Happiness++;
+                _logger.LogInformation($"{pet.Nickname}'s happiness went up!");
+            }
+
+            context.SaveChanges();
         }
+
+        protected override Task ExecuteAsync(CancellationToken stoppingToken)
+        {
+            _timer = new Timer(UpdatePetState, null, TimeSpan.Zero, TimeSpan.FromSeconds(10));
+
+            return Task.CompletedTask; // important
+        }
+
+
     }
 }
