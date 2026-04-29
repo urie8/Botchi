@@ -33,11 +33,20 @@ namespace Botchi.Migrations
                     b.Property<int>("BaseHappiness")
                         .HasColumnType("int");
 
+                    b.Property<double>("BaseHappinessDecayRate")
+                        .HasColumnType("float");
+
                     b.Property<int>("BaseHealth")
                         .HasColumnType("int");
 
+                    b.Property<double>("BaseHealthDecayRate")
+                        .HasColumnType("float");
+
                     b.Property<int>("BaseHunger")
                         .HasColumnType("int");
+
+                    b.Property<double>("BaseHungerIncreaseRate")
+                        .HasColumnType("float");
 
                     b.Property<string>("Description")
                         .IsRequired()
@@ -128,14 +137,26 @@ namespace Botchi.Migrations
                     b.Property<int>("Happiness")
                         .HasColumnType("int");
 
+                    b.Property<double>("HappinessDecayRate")
+                        .HasColumnType("float");
+
                     b.Property<int>("Health")
                         .HasColumnType("int");
+
+                    b.Property<double>("HealthDecayRate")
+                        .HasColumnType("float");
 
                     b.Property<int>("Hunger")
                         .HasColumnType("int");
 
+                    b.Property<double>("HungerIncreaseRate")
+                        .HasColumnType("float");
+
                     b.Property<DateTime>("LastUpdated")
                         .HasColumnType("datetime2");
+
+                    b.Property<int>("Level")
+                        .HasColumnType("int");
 
                     b.Property<string>("Nickname")
                         .HasColumnType("nvarchar(max)");

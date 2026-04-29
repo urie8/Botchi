@@ -23,7 +23,8 @@ builder.Services.AddIdentityCore<UserModel>()
 var connectionstring = builder.Configuration.GetConnectionString("DefaultConnection");
 
 builder.Services.AddDbContext<ApplicationDbContext>(o => o.UseSqlServer(connectionstring)); 
-builder.Services.AddHostedService<PetStateService>();   
+//builder.Services.AddHostedService<PetStateService>();
+builder.Services.AddScoped<IPetService,PetService>();
 
 var app = builder.Build();
 
