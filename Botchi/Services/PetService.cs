@@ -1,4 +1,5 @@
 ﻿using Botchi.Data;
+using Botchi.Domain;
 using Botchi.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -8,13 +9,21 @@ namespace Botchi.Services
     {
         private ApplicationDbContext _context;
         private ILogger<PetService> _logger;
+        private PetStateCalculator _petStateCalculator;
 
-        public PetService(ApplicationDbContext context, ILogger<PetService> logger)
+        public PetService(ApplicationDbContext context, ILogger<PetService> logger, PetStateCalculator petStateCalculator)
         {
             _context = context;
             _logger = logger;
+            _petStateCalculator = petStateCalculator;
         }
-        public async Task<UserPetModel> FeedPet(int userPetId)
+
+        public Task<UserPet> FeedPet(int userPetId)
+        {
+            throw new NotImplementedException();
+        }
+
+        public async Task<UserPet> Ping(int userPetId)
         {
             // For now take userpet and decrease its hunger by 1 
 
@@ -22,9 +31,10 @@ namespace Botchi.Services
 
             if (userPet != null)
             {
-                userPet.Hunger--;
+                userPet = _petStateCalculator.CalculateState(userPet);
+                userPet.LastUpdated = DateTime.Now;
                 await _context.SaveChangesAsync();
-                _logger.LogInformation($"{userPet.Nickname} ate some food, he seems happy.");
+                _logger.LogInformation($"{userPet.Nickname} hunger went up.");
                 return userPet;
             }
             return null;

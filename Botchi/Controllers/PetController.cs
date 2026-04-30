@@ -30,11 +30,11 @@ namespace Botchi.Controllers
         }
 
         [HttpPut]
-        public async Task<IActionResult> FeedPet(int userPetId)
+        public async Task<IActionResult> Ping(int userPetId)
         {
             try
             {
-                await _petService.FeedPet(userPetId);
+                await _petService.Ping(userPetId);
                 return Ok();
             }
 

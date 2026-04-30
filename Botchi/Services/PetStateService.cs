@@ -21,7 +21,7 @@ namespace Botchi.Services
             var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>(); 
 
             var petsToUpdate = context.UserPets
-                .Where(p => p.LastUpdated < DateTime.UtcNow.AddSeconds(-10))
+                .Where(p => p.LastUpdated < DateTime.UtcNow.AddHours(2))
                 .ToList();
 
             foreach (var pet in petsToUpdate)

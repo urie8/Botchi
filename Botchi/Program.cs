@@ -1,4 +1,5 @@
 using Botchi.Data;
+using Botchi.Domain;
 using Botchi.Models;
 using Botchi.Services;
 using Microsoft.AspNetCore.Identity;
@@ -16,7 +17,7 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddAuthorization();
 builder.Services.AddAuthentication().AddCookie(IdentityConstants.ApplicationScheme);
 
-builder.Services.AddIdentityCore<UserModel>()
+builder.Services.AddIdentityCore<User>()
     .AddEntityFrameworkStores<ApplicationDbContext>()
     .AddApiEndpoints();
 
@@ -25,6 +26,7 @@ var connectionstring = builder.Configuration.GetConnectionString("DefaultConnect
 builder.Services.AddDbContext<ApplicationDbContext>(o => o.UseSqlServer(connectionstring)); 
 //builder.Services.AddHostedService<PetStateService>();
 builder.Services.AddScoped<IPetService,PetService>();
+builder.Services.AddScoped<PetStateCalculator>();
 
 var app = builder.Build();
 
@@ -41,6 +43,6 @@ app.UseAuthorization();
 
 app.MapControllers();
 
-app.MapIdentityApi<UserModel>();
+app.MapIdentityApi<User>();
 
 app.Run();

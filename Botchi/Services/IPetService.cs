@@ -5,6 +5,7 @@ namespace Botchi.Services
 {
     public interface IPetService
     {
-        public Task<UserPetModel> FeedPet(int userPetId);
+        public Task<UserPet> FeedPet(int userPetId);
+        public Task<UserPet> Ping(int userPetId);
     }
 }

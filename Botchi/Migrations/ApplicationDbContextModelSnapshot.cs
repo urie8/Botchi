@@ -22,7 +22,7 @@ namespace Botchi.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("Botchi.Models.PetModel", b =>
+            modelBuilder.Entity("Botchi.Models.Pet", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -30,20 +30,20 @@ namespace Botchi.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("BaseHappiness")
-                        .HasColumnType("int");
+                    b.Property<double>("BaseHappiness")
+                        .HasColumnType("float");
 
                     b.Property<double>("BaseHappinessDecayRate")
                         .HasColumnType("float");
 
-                    b.Property<int>("BaseHealth")
-                        .HasColumnType("int");
+                    b.Property<double>("BaseHealth")
+                        .HasColumnType("float");
 
                     b.Property<double>("BaseHealthDecayRate")
                         .HasColumnType("float");
 
-                    b.Property<int>("BaseHunger")
-                        .HasColumnType("int");
+                    b.Property<double>("BaseHunger")
+                        .HasColumnType("float");
 
                     b.Property<double>("BaseHungerIncreaseRate")
                         .HasColumnType("float");
@@ -61,7 +61,7 @@ namespace Botchi.Migrations
                     b.ToTable("Pets");
                 });
 
-            modelBuilder.Entity("Botchi.Models.UserModel", b =>
+            modelBuilder.Entity("Botchi.Models.User", b =>
                 {
                     b.Property<string>("Id")
                         .HasColumnType("nvarchar(450)");
@@ -126,7 +126,7 @@ namespace Botchi.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
-            modelBuilder.Entity("Botchi.Models.UserPetModel", b =>
+            modelBuilder.Entity("Botchi.Models.UserPet", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -134,20 +134,20 @@ namespace Botchi.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("Happiness")
-                        .HasColumnType("int");
+                    b.Property<double>("Happiness")
+                        .HasColumnType("float");
 
                     b.Property<double>("HappinessDecayRate")
                         .HasColumnType("float");
 
-                    b.Property<int>("Health")
-                        .HasColumnType("int");
+                    b.Property<double>("Health")
+                        .HasColumnType("float");
 
                     b.Property<double>("HealthDecayRate")
                         .HasColumnType("float");
 
-                    b.Property<int>("Hunger")
-                        .HasColumnType("int");
+                    b.Property<double>("Hunger")
+                        .HasColumnType("float");
 
                     b.Property<double>("HungerIncreaseRate")
                         .HasColumnType("float");
@@ -161,17 +161,17 @@ namespace Botchi.Migrations
                     b.Property<string>("Nickname")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("PetModelId")
+                    b.Property<int>("PetId")
                         .HasColumnType("int");
 
-                    b.Property<string>("UserModelId")
+                    b.Property<string>("UserId")
                         .HasColumnType("nvarchar(450)");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("PetModelId");
+                    b.HasIndex("PetId");
 
-                    b.HasIndex("UserModelId");
+                    b.HasIndex("UserId");
 
                     b.ToTable("UserPets");
                 });
@@ -309,17 +309,17 @@ namespace Botchi.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("Botchi.Models.UserPetModel", b =>
+            modelBuilder.Entity("Botchi.Models.UserPet", b =>
                 {
-                    b.HasOne("Botchi.Models.PetModel", "BasePetModel")
+                    b.HasOne("Botchi.Models.Pet", "BasePetModel")
                         .WithMany()
-                        .HasForeignKey("PetModelId")
+                        .HasForeignKey("PetId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Botchi.Models.UserModel", null)
+                    b.HasOne("Botchi.Models.User", null)
                         .WithMany("UserPets")
-                        .HasForeignKey("UserModelId");
+                        .HasForeignKey("UserId");
 
                     b.Navigation("BasePetModel");
                 });
@@ -335,7 +335,7 @@ namespace Botchi.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
                 {
-                    b.HasOne("Botchi.Models.UserModel", null)
+                    b.HasOne("Botchi.Models.User", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -344,7 +344,7 @@ namespace Botchi.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
                 {
-                    b.HasOne("Botchi.Models.UserModel", null)
+                    b.HasOne("Botchi.Models.User", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -359,7 +359,7 @@ namespace Botchi.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Botchi.Models.UserModel", null)
+                    b.HasOne("Botchi.Models.User", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -368,14 +368,14 @@ namespace Botchi.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
                 {
-                    b.HasOne("Botchi.Models.UserModel", null)
+                    b.HasOne("Botchi.Models.User", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Botchi.Models.UserModel", b =>
+            modelBuilder.Entity("Botchi.Models.User", b =>
                 {
                     b.Navigation("UserPets");
                 });

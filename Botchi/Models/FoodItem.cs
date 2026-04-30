@@ -1,10 +1,10 @@
 ﻿namespace Botchi.Models
 {
-    public class PetFoodModel
+    public class FoodItem
     {
         public int Id { get; set; }
         public string Name { get; set; }
         public string Description { get; set; }
-        public double HungerDecayRate { get; set; }
+        public int HungerDecrease { get; set; }
     }
 }

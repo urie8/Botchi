@@ -4,14 +4,14 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Botchi.Data
 {
-    public class ApplicationDbContext : IdentityDbContext<UserModel>
+    public class ApplicationDbContext : IdentityDbContext<User>
     {
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
             :base(options)
         {
         } 
 
-        public DbSet<PetModel> Pets { get; set; }
-        public DbSet<UserPetModel> UserPets { get; set; }
+        public DbSet<Pet> Pets { get; set; }
+        public DbSet<UserPet> UserPets { get; set; }
     }       
 }
