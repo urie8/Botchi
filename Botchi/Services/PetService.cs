@@ -19,15 +19,31 @@ namespace Botchi.Services
         }
 
 
-        public Task<UserPet> FeedPet(int userPetId)
+        public async Task<UserPet> FeedPet(int userPetId, int foodItemId)
         {
-            throw new NotImplementedException();
+            var userpet = await _context.UserPets
+                .FirstOrDefaultAsync(up => up.Id == userPetId);
+
+            var foodItem = await _context.FoodItems
+                .FirstOrDefaultAsync(item => item.Id == foodItemId);
+
+            if (userpet != null && foodItem != null)
+            {
+                _petStateCalculator.CalculateState(userpet);    
+
+                userpet.Hunger -= foodItem.HungerDecrease;
+                userpet.Hunger = Math.Clamp(userpet.Hunger, 0, 100);
+
+                await _context.SaveChangesAsync();
+                _logger.LogInformation($"{userpet.Nickname} ate some food, hunger is now {userpet.Hunger}");
+
+                return userpet;
+            }
+            throw new ArgumentException("UserPet or FoodItem not found");
         }
 
         public async Task<UserPet> Ping(int userPetId)
         {
-            // For now take userpet and decrease its hunger by 1 
-
             var userPet = await _context.UserPets.Where(p => p.Id == userPetId).FirstOrDefaultAsync();
 
             if (userPet != null)
@@ -39,7 +55,6 @@ namespace Botchi.Services
                 return userPet;
             }
             return null;
-
         }
     }
 }

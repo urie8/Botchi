@@ -29,12 +29,18 @@ namespace Botchi.Controllers
             return Ok(pets);
         }
 
-        //[HttpPut]
-        //[Route("api/feed")]
-        //public async Task<IActionResult> FeedPet()
-        //{
+        [HttpPut]
+        [Route("feed")]
+        public async Task<IActionResult> FeedPet(int userPetId, int foodItemId)
+        {
+            var result = await _petService.FeedPet(userPetId, foodItemId);
 
-        //}
+            if (result == null)
+                return NotFound();
+
+            return Ok(result);
+
+        }
 
         [HttpPut]
         public async Task<IActionResult> Ping(int userPetId)
@@ -45,8 +51,8 @@ namespace Botchi.Controllers
                 return Ok();
             }
 
-            catch (Exception ex) 
-            { 
+            catch (Exception ex)
+            {
                 return BadRequest(ex.Message);
             }
 

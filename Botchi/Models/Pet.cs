@@ -13,6 +13,9 @@
         public double BaseHungerIncreaseRate { get; set; } = 1;
         public double BaseHappinessIncreaseRate { get; set; } = 0.2;
         public double BaseHappinessDecayRate { get; set; } = 0.1;
+        public double BaseExperience { get; set; }
+        public double BaseExperienceIncreaseRate { get; set; }
+        public double BaseExperienceToNextLevel { get; set; }
 
     }
 }

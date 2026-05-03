@@ -14,6 +14,9 @@
         public double HungerIncreaseRate { get; set; }
         public double  HappinessIncreaseRate { get; set; }
         public double HappinessDecayRate { get; set; }
+        public double Experience { get; set; }
+        public double ExperienceIncreaseRate { get; set; }
+        public double ExperienceToNextLevel { get; set; }
         public int PetId { get; set; } 
         public Pet BasePetModel { get; set; } = null!;
         public DateTime LastUpdated { get; set; }

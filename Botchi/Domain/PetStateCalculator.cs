@@ -7,11 +7,12 @@ namespace Botchi.Domain
         public UserPet CalculateState(UserPet pet)
         {
             //var time = (DateTime.Now - pet.LastUpdated).TotalMinutes;
-            var time = 100;
+            var time = 20;
 
             var hunger = pet.Hunger + pet.HungerIncreaseRate * time;
             var health = pet.Health;
             var happiness = pet.Happiness;
+
 
             if (hunger > 50)
                 health -= pet.HealthDecayRate * time;
