@@ -13,5 +13,6 @@ namespace Botchi.Data
 
         public DbSet<Pet> Pets { get; set; }
         public DbSet<UserPet> UserPets { get; set; }
+        public DbSet<FoodItem> FoodItems { get; set; }
     }       
 }

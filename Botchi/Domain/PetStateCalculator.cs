@@ -4,37 +4,47 @@ namespace Botchi.Domain
 {
     public class PetStateCalculator
     {
-        public DateTime HungerAboveThreshold { get; set; }
-
         public UserPet CalculateState(UserPet pet)
         {
-            var timePassed = (DateTime.Now - pet.LastUpdated).TotalMinutes;
-            var lastHunger = pet.Hunger;
+            //var time = (DateTime.Now - pet.LastUpdated).TotalMinutes;
+            var time = 100;
 
-            // Individual increase rate
-            pet.Hunger += (pet.HungerIncreaseRate * timePassed);
+            var hunger = pet.Hunger + pet.HungerIncreaseRate * time;
+            var health = pet.Health;
+            var happiness = pet.Happiness;
 
-            // If hunger has been over 50
-            if(lastHunger > 50 && pet.Hunger > 50)
-            {
-                pet.Health -= pet.HealthDecayRate * timePassed;
-                return pet;
-            }
+            if (hunger > 50)
+                health -= pet.HealthDecayRate * time;
 
-            else if(lastHunger < 50 && pet.Hunger > 50)
-            {
-                // If pet hunger was not over threshold before last check but is now
-                // Calculate how long pet has been over 50 and how much health dmg taken
+            if (hunger > 60)
+                happiness -= pet.HappinessDecayRate * time;
 
-                var timeTo50 = (50 - lastHunger) / pet.HungerIncreaseRate;
-                var timeOver50 = timePassed - timeTo50;
-                pet.Health -= 2 * timeOver50;
+            if (health / pet.MaxHealth < 0.6)
+                happiness -= pet.HappinessDecayRate * time;
 
-            }
+            if (happiness < 40)
+                health -= pet.HealthDecayRate * time;
 
+            if (hunger < 50)
+                health += pet.HealthIncreaseRate * time;
+
+            if (health > 60)
+                happiness += pet.HappinessIncreaseRate * time;
+
+
+            pet.Hunger = hunger;
+            pet.Health = health;
+            pet.Happiness = happiness;
+
+            ClampStats(pet);
             return pet;
-
         }
 
+        private void ClampStats(UserPet pet)
+        {
+            pet.Hunger = Math.Clamp(pet.Hunger, 0, 100);
+            pet.Happiness = Math.Clamp(pet.Happiness, 0, 100);
+            pet.Health = Math.Clamp(pet.Health, 0, pet.MaxHealth);
+        }
     }
 }

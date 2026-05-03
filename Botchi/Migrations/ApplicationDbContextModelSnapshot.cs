@@ -22,6 +22,30 @@ namespace Botchi.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Botchi.Models.FoodItem", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<double>("HungerDecrease")
+                        .HasColumnType("float");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("FoodItems");
+                });
+
             modelBuilder.Entity("Botchi.Models.Pet", b =>
                 {
                     b.Property<int>("Id")
@@ -36,10 +60,16 @@ namespace Botchi.Migrations
                     b.Property<double>("BaseHappinessDecayRate")
                         .HasColumnType("float");
 
+                    b.Property<double>("BaseHappinessIncreaseRate")
+                        .HasColumnType("float");
+
                     b.Property<double>("BaseHealth")
                         .HasColumnType("float");
 
                     b.Property<double>("BaseHealthDecayRate")
+                        .HasColumnType("float");
+
+                    b.Property<double>("BaseHealthIncreaseRate")
                         .HasColumnType("float");
 
                     b.Property<double>("BaseHunger")
@@ -140,10 +170,16 @@ namespace Botchi.Migrations
                     b.Property<double>("HappinessDecayRate")
                         .HasColumnType("float");
 
+                    b.Property<double>("HappinessIncreaseRate")
+                        .HasColumnType("float");
+
                     b.Property<double>("Health")
                         .HasColumnType("float");
 
                     b.Property<double>("HealthDecayRate")
+                        .HasColumnType("float");
+
+                    b.Property<double>("HealthIncreaseRate")
                         .HasColumnType("float");
 
                     b.Property<double>("Hunger")
@@ -157,6 +193,9 @@ namespace Botchi.Migrations
 
                     b.Property<int>("Level")
                         .HasColumnType("int");
+
+                    b.Property<double>("MaxHealth")
+                        .HasColumnType("float");
 
                     b.Property<string>("Nickname")
                         .HasColumnType("nvarchar(max)");

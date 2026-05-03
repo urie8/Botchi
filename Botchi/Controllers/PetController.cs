@@ -29,6 +29,13 @@ namespace Botchi.Controllers
             return Ok(pets);
         }
 
+        //[HttpPut]
+        //[Route("api/feed")]
+        //public async Task<IActionResult> FeedPet()
+        //{
+
+        //}
+
         [HttpPut]
         public async Task<IActionResult> Ping(int userPetId)
         {

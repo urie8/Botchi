@@ -8,8 +8,10 @@
         public double BaseHealth { get; set; }
         public double BaseHunger { get; set; } = 0;
         public double BaseHappiness { get; set; } = 100;
+        public double BaseHealthIncreaseRate { get; set; } = 1;
         public double BaseHealthDecayRate { get; set; } = 0.01;
         public double BaseHungerIncreaseRate { get; set; } = 1;
+        public double BaseHappinessIncreaseRate { get; set; } = 0.2;
         public double BaseHappinessDecayRate { get; set; } = 0.1;
 
     }
